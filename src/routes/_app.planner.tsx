@@ -33,8 +33,8 @@ function PlannerPage() {
   const [daysOff, setDaysOff] = useState<number[]>([0]); // Sunday off
 
   const grouped = useMemo(() => {
-    if (!plan) return new Map<string, typeof plan.sessions>();
-    const m = new Map<string, typeof plan.sessions>();
+    const m = new Map<string, StudyPlan["sessions"]>();
+    if (!plan) return m;
     plan.sessions.forEach((s) => {
       const key = s.scheduledDate.slice(0, 10);
       if (!m.has(key)) m.set(key, []);
